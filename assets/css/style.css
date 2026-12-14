@@ -1,0 +1,278 @@
+/* =========================================================
+   유대식 목사 개인 홈페이지 — 공통 스타일
+   톤: 은성교회 홈페이지(흰 바탕 · Pretendard · 흑백 사진)와
+       주보의 따뜻한 살구·주황 포인트를 차분하게 옮겨 옴
+   ========================================================= */
+
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --surface-muted: #f5f1ec;
+  --ink: #232323;           /* 은성교회 홈페이지 본문색 */
+  --ink-soft: #55585e;
+  --ink-faint: #8b8e94;
+  --line: #e7e1da;
+  --accent: #2b3442;        /* 차분한 먹색 */
+  --accent-soft: #eceef2;
+  --gold: #b5653a;          /* 주보 제목줄의 주황을 낮춘 포인트 */
+  --peach: #fbeee4;         /* 주보 머리띠 살구색 */
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(35, 35, 35, .04), 0 6px 20px rgba(35, 35, 35, .05);
+  --maxw: 1080px;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  --font-sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  margin: 0 0 .6em;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h2 { font-size: clamp(1.45rem, 3vw, 1.8rem); }
+h3 { font-size: 1.15rem; }
+p  { margin: 0 0 1em; }
+
+.container { width: min(100% - 40px, var(--maxw)); margin-inline: auto; }
+.narrow    { width: min(100% - 40px, 760px);       margin-inline: auto; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 6px;
+}
+.skip-link:focus { left: 8px; z-index: 100; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(250, 248, 244, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .container {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.brand {
+  font-family: var(--font-sans);
+  font-size: 1.15rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em;
+}
+.brand small {
+  display: block; font-family: var(--font-sans);
+  font-size: .72rem; font-weight: 400; color: var(--ink-faint); letter-spacing: .04em;
+}
+.brand:hover { text-decoration: none; }
+
+.nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.nav a {
+  display: block; padding: 8px 14px; border-radius: 999px;
+  color: var(--ink-soft); font-size: .95rem;
+}
+.nav a:hover { background: var(--surface-muted); color: var(--ink); text-decoration: none; }
+.nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+.nav-toggle {
+  display: none; background: none; border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; cursor: pointer; color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .nav {
+    position: absolute; top: 68px; left: 0; right: 0;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    display: none;
+  }
+  .nav.open { display: block; }
+  .nav ul { flex-direction: column; padding: 10px 20px 16px; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 96px 0 80px;
+  color: #fff;
+  /* 은성교회 홈페이지의 십자가 탑 사진 (외부 주소 — README 참고) */
+  background:
+    linear-gradient(100deg, rgba(20, 24, 31, .82) 0%, rgba(20, 24, 31, .62) 55%, rgba(20, 24, 31, .35) 100%),
+    url("https://cdn.qshop.ai/74063/gallery/bec933a0462411f1ae548dd9253a57e3.jpg/resize?v=w1920") center 30% / cover no-repeat,
+    #2b3442;
+}
+.hero h1 { color: #fff; }
+.hero .eyebrow { color: #f3c9a8; letter-spacing: .14em; font-size: .8rem; margin-bottom: 14px; }
+.hero p.lead { font-size: 1.1rem; color: rgba(255, 255, 255, .86); max-width: 36em; }
+.verse {
+  margin-top: 32px; padding: 18px 22px;
+  border-left: 3px solid var(--gold);
+  background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: var(--font-serif); color: var(--ink-soft); max-width: 40em;
+}
+.hero .verse { background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .92); border-left-color: #f3c9a8; }
+.verse cite { display: block; margin-top: 6px; font-style: normal; font-size: .85rem; color: var(--ink-faint); }
+.hero .verse cite { color: rgba(255, 255, 255, .7); }
+
+/* 예배 시간 한눈에 보기 */
+.service-strip { background: var(--peach); border-bottom: 1px solid var(--line); }
+.service-strip ul {
+  list-style: none; margin: 0; padding: 18px 0;
+  display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: .92rem; color: var(--ink-soft);
+}
+.service-strip strong { color: var(--ink); margin-right: 6px; }
+
+.page-hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+.page-hero p { color: var(--ink-soft); margin: 0; }
+
+/* ---------- Sections & cards ---------- */
+.section { padding: 64px 0; scroll-margin-top: 68px; }
+.section + .section { border-top: 1px solid var(--line); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.section-head h2 { margin: 0; }
+.more { font-size: .92rem; white-space: nowrap; }
+
+.grid { display: grid; gap: 20px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+}
+.card h3 { margin-bottom: .4em; }
+.card p { color: var(--ink-soft); margin-bottom: 0; }
+a.card { color: inherit; display: block; transition: transform .15s ease, border-color .15s ease; }
+a.card:hover { text-decoration: none; transform: translateY(-2px); border-color: #cfc6b6; }
+
+.meta { font-size: .85rem; color: var(--ink-faint); margin-bottom: 6px; }
+.tag {
+  display: inline-block; font-size: .75rem; padding: 2px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); margin-right: 6px; vertical-align: middle;
+}
+.tag.gold { background: var(--peach); color: #8a4a26; }
+
+/* ---------- About ---------- */
+.profile { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; }
+.portrait {
+  aspect-ratio: 4 / 5; border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--peach), var(--surface-muted));
+  border: 1px solid var(--line); display: grid; place-items: center; align-content: center; gap: 10px;
+  color: var(--ink-faint); font-size: .85rem; overflow: hidden; text-align: center;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait .initial {
+  width: 112px; height: 112px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: #fff;
+  font-family: var(--font-serif); font-size: 2.6rem; font-weight: 600;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .7);
+}
+
+.verify {
+  display: inline-block; font-size: .7rem; padding: 1px 8px; margin-left: 6px; border-radius: 999px;
+  background: #fff6dc; color: #8a6a1e; border: 1px solid #f0dfae; vertical-align: middle; white-space: nowrap;
+}
+
+.photo-card { padding: 0; overflow: hidden; }
+.photo-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.photo-card .caption { padding: 16px 20px; font-size: .88rem; color: var(--ink-faint); }
+
+.values { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+.values li { background: var(--peach); color: #7a4527; border-radius: 999px; padding: 4px 14px; font-size: .9rem; }
+
+/* 예배 안내 표 */
+.table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.table th, .table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table th { font-weight: 600; white-space: nowrap; }
+.table td.time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table .sub { display: block; font-size: .82rem; color: var(--ink-faint); }
+.table-wrap { overflow-x: auto; }
+
+.contact dl { display: grid; grid-template-columns: 84px 1fr; gap: 8px 12px; margin: 0; }
+.contact dt { color: var(--ink-faint); }
+.contact dd { margin: 0; }
+@media (max-width: 760px) { .profile { grid-template-columns: 1fr; } .portrait { max-width: 240px; } }
+
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.timeline li span:first-child { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+.greeting { font-family: var(--font-serif); font-size: 1.08rem; }
+.signature { text-align: right; color: var(--ink-soft); font-family: var(--font-serif); }
+
+/* ---------- Ministry: news & schedule ---------- */
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; }
+.list h3 { margin: 4px 0 6px; }
+.list p { color: var(--ink-soft); margin: 0; }
+
+.event { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; }
+.date-badge {
+  text-align: center; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); padding: 8px 0; line-height: 1.2;
+}
+.date-badge .m { font-size: .75rem; color: var(--gold); letter-spacing: .06em; }
+.date-badge .d { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; }
+.date-badge .w { font-size: .72rem; color: var(--ink-faint); }
+.event.past { opacity: .55; }
+
+/* ---------- Writings ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 28px; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  padding: 7px 16px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .9rem;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.search {
+  margin-left: auto; min-width: 220px; flex: 0 1 280px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
+  font: inherit; font-size: .92rem; background: var(--surface); color: var(--ink);
+}
+.search:focus, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) { .search { margin-left: 0; flex: 1 1 100%; } }
+
+.empty { color: var(--ink-faint); text-align: center; padding: 40px 0; }
+
+/* ---------- Article ---------- */
+.article header { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.article .scripture { font-family: var(--font-serif); color: var(--gold); }
+.article .body p { font-size: 1.05rem; }
+.article .body blockquote {
+  margin: 1.5em 0; padding: 14px 20px; border-left: 3px solid var(--gold);
+  background: var(--surface); font-family: var(--font-serif); color: var(--ink-soft);
+}
+.article-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .92rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 40px; padding: 40px 0; border-top: 1px solid var(--line);
+  color: var(--ink-faint); font-size: .88rem;
+}
+.site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+.site-footer a { color: var(--ink-soft); }
+.site-footer address { font-style: normal; line-height: 1.7; }
+.site-footer .links { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: flex-start; }
+
+/* placeholder 표시: 실제 내용으로 교체할 부분 */
+.todo { background: #fff6dc; border-radius: 4px; padding: 0 4px; }

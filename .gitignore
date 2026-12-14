@@ -1,0 +1,17 @@
+# Claude Code / editor settings
+.claude/
+.vscode/
+.idea/
+
+# preview server logs and temp files
+*.log
+*.tmp
+*.bak
+*~
+
+# OS files
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+$RECYCLE.BIN/

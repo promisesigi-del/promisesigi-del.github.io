@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사역 알림 | 유대식 목사</title>
+  <meta name="description" content="안산 은성교회 예배 안내, 교회·사역 소식, 집회·예배 일정">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="ministry">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">유대식 목사<small>은성교회 담임목사 · Rev. Yoo Dae-sik</small></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">☰</button>
+      <nav class="nav" id="site-nav" aria-label="주 메뉴">
+        <ul>
+          <li><a href="index.html" data-nav="home">홈</a></li>
+          <li><a href="about.html" data-nav="about">소개</a></li>
+          <li><a href="ministry.html" data-nav="ministry">사역 알림</a></li>
+          <li><a href="writings.html" data-nav="writings">글 모음</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>사역 알림</h1>
+        <p>은성교회 예배 안내와 교회·사역 소식, 집회와 예배 일정을 전합니다.</p>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="container grid grid-2">
+        <div>
+          <div class="section-head"><h2>다가오는 일정</h2></div>
+          <ul class="list" id="event-upcoming"></ul>
+        </div>
+        <div>
+          <div class="section-head"><h2>지난 일정</h2></div>
+          <ul class="list" id="event-past"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="narrow">
+        <div class="section-head">
+          <h2>교회·사역 소식</h2>
+          <a class="more" href="https://eunsungch.qshop.ai/fCveS" target="_blank" rel="noopener">주보 전체 보기 →</a>
+        </div>
+        <ul class="list" id="news-list"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="worship">
+      <div class="container grid grid-2" style="align-items:start">
+        <div>
+          <div class="section-head"><h2>예배 안내</h2></div>
+          <div class="table-wrap">
+            <table class="table">
+              <tbody>
+                <tr><th>주일 오전 예배</th><td class="time">오전 11시</td><td>2층 본당<span class="sub">10:40 찬양 시작 · 온세대 통합 예배</span></td></tr>
+                <tr><th>주일 오후 예배</th><td class="time">오후 2시</td><td>2층 본당<span class="sub">1:40 찬양 시작</span></td></tr>
+                <tr><th>수요기도회</th><td class="time">오후 7시 30분</td><td>2층 본당<span class="sub">7:15 찬양 시작</span></td></tr>
+                <tr><th>금요기도회</th><td class="time">오후 8시</td><td>2층 본당<span class="sub">8:00 찬양 시작</span></td></tr>
+                <tr><th>새벽기도회</th><td class="time">오전 5시</td><td>2층 본당<span class="sub">월요일 새벽은 가정과 다음 세대를 위해 기도합니다</span></td></tr>
+                <tr><th>교회학교</th><td class="time">주일 오전 10시</td><td>지하 교육관</td></tr>
+                <tr><th>청년부</th><td class="time">주일 오전 10시</td><td>지하 교육관</td></tr>
+                <tr><th>구역모임</th><td class="time">오전 10시</td><td>각 구역 모임 장소</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="meta" style="margin-top:12px">은성교회 홈페이지와 2026. 12. 13. 주보 기준</p>
+        </div>
+
+        <div>
+          <div class="section-head"><h2>정기 모임</h2></div>
+          <ul class="list">
+            <li><h3>구역장 모임</h3><p>매주 주일 오후예배 후 · 본당</p></li>
+            <li><h3>한영혼 전도팀</h3><p>매주 화요일 오전 10시 · 토브카페</p></li>
+            <li><h3>루디아 기도회</h3><p>매주 화요일 오후 1시 30분 · 토브카페</p></li>
+          </ul>
+
+          <div class="card contact" style="margin-top:28px">
+            <h3>오시는 길 · 연락처</h3>
+            <dl>
+              <dt>주소</dt><dd>(15486) 경기 안산시 상록구 조구나리1길 6-1 은성교회</dd>
+              <dt>지하철</dt><dd>중앙역(4호선) 2번 출구에서 도보 5분</dd>
+              <dt>자동차</dt><dd>내비게이션에서 ‘은성교회’ 검색</dd>
+              <dt>전화</dt><dd><a href="tel:031-501-1561">031-501-1561</a></dd>
+              <dt>이메일</dt><dd><a href="mailto:es9192@naver.com">es9192@naver.com</a></dd>
+              <dt>설교</dt><dd><a href="https://www.youtube.com/@gracespch" target="_blank" rel="noopener">유튜브 채널에서 듣기</a></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <address>
+        <strong>대한예수교장로회(고신) 은성교회</strong> · 담임목사 유대식<br>
+        (15486) 경기 안산시 상록구 조구나리1길 6-1 · 중앙역(4호선) 2번 출구 도보 5분<br>
+        전화 <a href="tel:031-501-1561">031-501-1561</a> · 이메일 <a href="mailto:es9192@naver.com">es9192@naver.com</a>
+      </address>
+      <div class="links">
+        <a href="https://eunsungch.qshop.ai/" target="_blank" rel="noopener">은성교회 홈페이지</a>
+        <a href="https://www.youtube.com/@gracespch" target="_blank" rel="noopener">설교 영상(유튜브)</a>
+        <a href="https://www.instagram.com/eun_sung_ch" target="_blank" rel="noopener">인스타그램</a>
+        <a href="https://www.facebook.com/profile.php?id=61560918253293" target="_blank" rel="noopener">페이스북</a>
+      </div>
+      <span>© <span id="year"></span> 유대식 목사</span>
+    </div>
+  </footer>
+
+  <script src="data/news.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
