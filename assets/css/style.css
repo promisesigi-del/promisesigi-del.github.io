@@ -258,6 +258,7 @@ a.card:hover { text-decoration: none; transform: translateY(-2px); border-color:
 .article header { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .article .scripture { font-family: var(--font-serif); color: var(--gold); }
 .article .body p { font-size: 1.05rem; }
+.article .body a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .article .body blockquote {
   margin: 1.5em 0; padding: 14px 20px; border-left: 3px solid var(--gold);
   background: var(--surface); font-family: var(--font-serif); color: var(--ink-soft);
