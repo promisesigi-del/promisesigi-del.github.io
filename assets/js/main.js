@@ -90,6 +90,32 @@
       '</a>';
   }
 
+  /* 유튜브 주소/ID에서 영상 ID만 뽑아냅니다. (youtu.be, watch?v=, embed/, shorts/ 지원) */
+  function youtubeId(src) {
+    var s = String(src || "").trim();
+    if (!s) return "";
+    if (/^[\w-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : "";
+  }
+
+  /* 본문 아래에 붙는 16:9 반응형 유튜브 플레이어 */
+  function youtubeBlock(src, title) {
+    var id = youtubeId(src);
+    if (!id) return "";
+    var watch = "https://youtu.be/" + id;
+    return '<section class="post-video" aria-label="유튜브 영상">' +
+      '<div class="video-frame">' +
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '"' +
+          ' title="' + esc(title || "유튜브 영상") + '"' +
+          ' loading="lazy" allowfullscreen' +
+          ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
+          ' referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+      '</div>' +
+      '<p class="video-link"><a href="' + watch + '" target="_blank" rel="noopener">유튜브에서 직접 열기</a></p>' +
+      '</section>';
+  }
+
   function fill(sel, html, emptyMsg) {
     var el = $(sel);
     if (!el) return;
@@ -188,6 +214,7 @@
         (p.scripture ? '<div class="scripture">본문 · ' + esc(p.scripture) + '</div>' : '') +
       '</header>' +
       '<div class="body">' + body + '</div>' +
+      youtubeBlock(p.youtube, p.title + " 영상") +
       '<nav class="article-nav" aria-label="이전·다음 글">' +
         '<span>' + (older ? '← <a href="post.html?id=' + encodeURIComponent(older.id) + '">' + esc(older.title) + '</a>' : '') + '</span>' +
         '<span>' + (newer ? '<a href="post.html?id=' + encodeURIComponent(newer.id) + '">' + esc(newer.title) + '</a> →' : '') + '</span>' +

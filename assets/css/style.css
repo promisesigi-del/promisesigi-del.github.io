@@ -265,6 +265,20 @@ a.card:hover { text-decoration: none; transform: translateY(-2px); border-color:
 }
 .article-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .92rem; }
 
+/* 본문 아래 유튜브 플레이어 (16:9 반응형) */
+.post-video { margin: 36px 0 0; }
+.video-frame {
+  position: relative; width: 100%; height: 0; padding-top: 56.25%;
+  background: #000; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+}
+.video-frame iframe {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  border: 0; display: block;
+}
+.post-video .video-link { margin: 10px 0 0; text-align: right; font-size: .86rem; color: var(--ink-faint); }
+.post-video .video-link a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: 40px; padding: 40px 0; border-top: 1px solid var(--line);
