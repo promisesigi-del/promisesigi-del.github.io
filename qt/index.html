@@ -1389,10 +1389,9 @@
 
   refresh();
 
+  /* register right away: the embedded player can delay the load event for a long time */
   if ("serviceWorker" in navigator){
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
-    });
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
   }
 })();
 </script>
