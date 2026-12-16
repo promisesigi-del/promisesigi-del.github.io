@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>유목사와 함께 하는 말씀 산책</title>
+<meta name="description" content="유목사와 함께 하는 말씀 산책 - 매일의 말씀과 묵상, 기도, 1년 1독, 찬양을 한 곳에서.">
+<meta name="theme-color" content="#243447">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="말씀 산책">
+<style>
+  :root{
+    --paper:#F6F0E2;
+    --paper-2:#FCF8EF;
+    --paper-3:#F1E9D8;
+    --ink:#2A241D;
+    --ink-soft:#6E6355;
+    --ink-faint:#9A8F7E;
+    --line:#E0D4BD;
+    --line-soft:#EBE1CC;
+    --seal:#AC3B2C;
+    --seal-soft:rgba(172,59,44,.10);
+    --gold:#9C7A2C;
+    --gold-soft:rgba(156,122,44,.12);
+    --serif:'Hahmlet', Georgia, serif;
+    --ui:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --shadow:0 1px 2px rgba(70,52,30,.05), 0 10px 24px -18px rgba(70,52,30,.35);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#141210;
+      --paper-2:#1C1916;
+      --paper-3:#231F1A;
+      --ink:#EDE4D3;
+      --ink-soft:#A99C88;
+      --ink-faint:#7E7362;
+      --line:#352E26;
+      --line-soft:#2A241D;
+      --seal:#DE7361;
+      --seal-soft:rgba(222,115,97,.14);
+      --gold:#CDA65E;
+      --gold-soft:rgba(205,166,94,.14);
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 28px -20px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:var(--ui);
+    color:var(--ink);
+    background:
+      radial-gradient(110% 60% at 50% -8%, var(--gold-soft), transparent 62%),
+      var(--paper);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:22px 18px calc(46px + env(safe-area-inset-bottom));
+    padding-left:calc(18px + env(safe-area-inset-left));
+    padding-right:calc(18px + env(safe-area-inset-right));
+  }
+
+  /* ---------- header ---------- */
+  header.top{
+    padding:10px 2px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .topline{
+    display:flex;align-items:center;gap:10px;
+    font-size:10.5px;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gold);
+  }
+  .topline .rule{flex:1;height:1px;background:var(--line);}
+  .topline .mark{
+    width:6px;height:6px;background:var(--gold);
+    transform:rotate(45deg);opacity:.75;flex:none;
+  }
+  h1.date{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(25px,7.2vw,36px);
+    line-height:1.3;
+    letter-spacing:-.015em;
+    margin:12px 0 6px;
+  }
+  h1.date .day{color:var(--seal);}
+  .subtitle{
+    font-family:var(--serif);
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:0;
+    letter-spacing:.01em;
+  }
+
+  /* ---------- day tabs ---------- */
+  .daybar{
+    display:flex;gap:8px;align-items:center;
+    overflow-x:auto;margin:0 0 2px;padding:14px 0 2px;
+    min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .daybar::-webkit-scrollbar{display:none;}
+  .daytab{
+    flex:none;
+    display:inline-flex;align-items:baseline;gap:6px;
+    font-family:var(--ui);font-size:12.5px;font-weight:600;letter-spacing:.01em;
+    color:var(--ink-soft);background:var(--paper-2);
+    border:1px solid var(--line);border-radius:999px;
+    padding:8px 13px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:border-color .2s ease,color .2s ease,background .2s ease;
+  }
+  .daytab .dnum{font-variant-numeric:tabular-nums;}
+  .daytab .dwd{font-size:10.5px;font-weight:500;color:var(--ink-faint);}
+  .daytab .now{
+    font-size:9px;font-weight:700;letter-spacing:.12em;
+    color:var(--seal);margin-left:2px;
+  }
+  .daytab[aria-pressed="true"]{
+    border-color:var(--seal);color:var(--seal);background:var(--seal-soft);
+  }
+  .daytab[aria-pressed="true"] .dwd{color:var(--seal);opacity:.75;}
+  .daytab[aria-pressed="true"] .now{color:var(--seal);}
+
+  /* ---------- layout ---------- */
+  .layout{display:flex;flex-direction:column;gap:18px;margin-top:20px;}
+  .main,.side{display:flex;flex-direction:column;gap:18px;min-width:0;}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px 18px 20px;
+    min-width:0;
+  }
+  .eyebrow{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:10.5px;font-weight:600;letter-spacing:.16em;
+    color:var(--ink-faint);text-transform:uppercase;
+    margin:0 0 12px;
+  }
+  .eyebrow .num{color:var(--gold);letter-spacing:.1em;}
+
+  /* ---------- week stamps ---------- */
+  .week{padding-bottom:18px;}
+  .week-title{
+    font-family:var(--serif);font-size:15px;font-weight:500;
+    margin:0 0 14px;color:var(--ink);
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  }
+  .week-title span.count{
+    font-family:var(--ui);font-size:11.5px;font-weight:600;
+    color:var(--ink-faint);letter-spacing:.06em;
+  }
+  .stamps{
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:8px;margin-bottom:15px;
+  }
+  .stamp{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    min-width:0;
+    background:none;border:0;padding:0;margin:0;
+    font-family:var(--ui);
+    -webkit-tap-highlight-color:transparent;
+  }
+  button.stamp{cursor:pointer;}
+  .stamp[disabled]{cursor:default;}
+  .stamp .disc{
+    position:relative;
+    width:100%;max-width:46px;aspect-ratio:1/1;
+    border-radius:50%;
+    border:1.5px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-faint);
+    font-family:var(--serif);font-size:14px;
+    background:transparent;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .stamp.today .disc{
+    border-style:solid;
+    border-color:var(--seal);
+    color:var(--seal);
+    background:var(--seal-soft);
+  }
+  .stamp .disc svg{width:52%;height:52%;display:block;opacity:0;}
+  .stamp .disc .glyph{position:absolute;opacity:1;}
+  .stamp.done .disc{
+    border:1.5px solid var(--seal);
+    border-color:var(--seal);
+    color:var(--seal);
+    background:var(--seal-soft);
+    transform:rotate(-7deg);
+  }
+  .stamp.done .disc svg{opacity:1;}
+  .stamp.done .disc .glyph{opacity:0;}
+  .stamp.just .disc{animation:land .5s cubic-bezier(.2,1.4,.4,1);}
+  @keyframes land{
+    0%{transform:scale(1.55) rotate(-18deg);opacity:.15;}
+    60%{transform:scale(.94) rotate(-4deg);opacity:1;}
+    100%{transform:scale(1) rotate(-7deg);opacity:1;}
+  }
+  .stamp .wd{font-size:10.5px;letter-spacing:.04em;color:var(--ink-soft);font-weight:500;}
+  .stamp.today .wd{color:var(--seal);font-weight:700;}
+  .stamp .dt{font-size:9.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums;}
+  .stamp[disabled] .dt,.stamp[disabled] .wd{opacity:.55;}
+
+  .stamp-btn{
+    width:100%;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:.01em;
+    padding:13px 16px;
+    border-radius:13px;
+    border:1px solid var(--seal);
+    background:var(--seal);
+    color:#FDF7EC;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease, color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .stamp-btn:active{transform:scale(.985);}
+  .stamp-btn svg{width:16px;height:16px;flex:none;}
+  .stamp-btn[done="true"]{
+    background:transparent;
+    color:var(--seal);
+    border-color:var(--line);
+  }
+  .stamp-btn[done="true"] svg{opacity:.85;}
+
+  /* ---------- word ---------- */
+  .word-head .ref{
+    font-size:11px;letter-spacing:.14em;font-weight:600;
+    color:var(--gold);text-transform:uppercase;
+  }
+  h2.word-title{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(20px,5.6vw,27px);
+    line-height:1.5;
+    letter-spacing:-.01em;
+    margin:8px 0 4px;
+    word-break:keep-all;
+  }
+  .word-rule{
+    display:flex;align-items:center;gap:8px;margin:16px 0 4px;
+  }
+  .word-rule .l{flex:1;height:1px;background:var(--line);}
+  .word-rule .d{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);opacity:.8;}
+
+  .verses{
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.98;
+    color:var(--ink);
+    letter-spacing:.002em;
+    word-break:keep-all;
+    position:relative;
+    transition:max-height .3s ease;
+  }
+  .verses .verse{margin:0 0 6px;padding-left:1.7em;text-indent:-1.7em;}
+  .verses .vn{
+    display:inline-block;
+    min-width:1.2em;
+    margin-right:.45em;
+    font-family:var(--ui);
+    font-size:9.5px;
+    font-weight:700;
+    color:var(--gold);
+    vertical-align:.55em;
+    text-indent:0;
+    letter-spacing:0;
+  }
+  .verses.collapsed .verse{display:none;}
+  .verses.collapsed .verse.v1,
+  .verses.collapsed .verse.v2{display:block;}
+  .verses.collapsed::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:-2px;height:32px;
+    background:linear-gradient(to bottom, transparent, var(--paper-2));
+    pointer-events:none;
+  }
+  .toggle{
+    margin-top:12px;
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--ui);font-size:12.5px;font-weight:600;letter-spacing:.02em;
+    color:var(--seal);
+    background:var(--seal-soft);
+    border:1px solid transparent;
+    border-radius:999px;
+    padding:8px 14px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .toggle:active{transform:scale(.98);}
+  .toggle svg{width:12px;height:12px;transition:transform .25s ease;}
+  .toggle[open="true"] svg{transform:rotate(180deg);}
+
+  /* ---------- meditation / prayer ---------- */
+  .section-title{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--serif);font-size:14px;font-weight:500;
+    letter-spacing:.05em;color:var(--ink);
+    margin:0 0 14px;
+  }
+  .section-title::before{
+    content:"";width:3px;height:15px;background:var(--seal);border-radius:2px;flex:none;
+    opacity:.85;
+  }
+  .section-title .en{
+    font-family:var(--ui);font-size:9.5px;font-weight:600;letter-spacing:.2em;
+    color:var(--ink-faint);text-transform:uppercase;
+    margin-left:auto;
+  }
+  .prose p{
+    font-family:var(--serif);
+    font-size:15.5px;line-height:1.98;
+    margin:0 0 15px;
+    word-break:keep-all;
+    color:var(--ink);
+  }
+  .prose p:last-child{margin-bottom:0;}
+  .prayer{
+    background:linear-gradient(180deg, var(--paper-3), var(--paper-2) 78%);
+    border:1px solid var(--line-soft);
+    border-left:2.5px solid var(--seal);
+    border-radius:4px 14px 14px 4px;
+    padding:18px 16px;
+  }
+  .prayer p{
+    font-family:var(--serif);
+    font-size:15px;line-height:2.02;
+    margin:0 0 14px;word-break:keep-all;color:var(--ink);
+  }
+  .prayer p:last-child{margin-bottom:0;}
+  .prayer .amen{
+    display:inline-block;
+    font-weight:600;
+    color:var(--seal);
+    letter-spacing:.06em;
+  }
+
+  /* ---------- reading checklist ---------- */
+  .read-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin-bottom:4px;
+  }
+  .read-head h2{
+    font-family:var(--serif);font-size:15px;font-weight:500;margin:0;
+  }
+  .read-head .pct{
+    font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--gold);
+    font-variant-numeric:tabular-nums;
+  }
+  .bar{
+    height:3px;border-radius:2px;background:var(--line-soft);
+    margin:11px 0 14px;overflow:hidden;
+  }
+  .bar > i{
+    display:block;height:100%;width:0%;border-radius:2px;
+    background:linear-gradient(90deg, var(--gold), var(--seal));
+    transition:width .35s ease;
+  }
+  .read-list{display:flex;flex-direction:column;gap:2px;}
+  .read-row{
+    display:flex;align-items:flex-start;gap:11px;
+    width:100%;text-align:left;
+    font-family:var(--ui);
+    background:transparent;border:0;
+    padding:10px 4px;
+    border-radius:9px;
+    cursor:pointer;
+    color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s ease;
+    min-width:0;
+  }
+  .read-row:active{background:var(--gold-soft);}
+  .read-row .box{
+    flex:none;width:20px;height:20px;margin-top:1px;
+    border:1.5px solid var(--ink-faint);
+    border-radius:5px;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .read-row .box svg{width:13px;height:13px;opacity:0;transition:opacity .2s ease;}
+  .read-row .label{
+    font-size:13.5px;line-height:1.55;letter-spacing:-.005em;
+    word-break:keep-all;min-width:0;
+  }
+  .read-row.done .box{background:var(--seal);border-color:var(--seal);}
+  .read-row.done .box svg{opacity:1;}
+  .read-row.done .label{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--line);}
+  .read-sep{height:1px;background:var(--line-soft);margin:0 4px;}
+
+  /* ---------- note ---------- */
+  .note-card{position:relative;}
+  .note-flag{
+    position:absolute;top:15px;right:16px;
+    font-size:10px;font-weight:600;letter-spacing:.08em;
+    color:var(--seal);opacity:0;transition:opacity .35s ease;
+  }
+  .note-flag.on{opacity:1;}
+  textarea#note{
+    width:100%;
+    min-height:126px;
+    resize:vertical;
+    font-family:var(--serif);
+    font-size:15px;
+    line-height:31px;
+    color:var(--ink);
+    background-color:transparent;
+    background-image:repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 30px,
+      var(--line-soft) 30px,
+      var(--line-soft) 31px
+    );
+    background-position:0 5px;
+    border:0;
+    border-radius:4px;
+    padding:0 2px;
+    outline:none;
+    display:block;
+  }
+  textarea#note::placeholder{
+    color:var(--ink-faint);font-family:var(--serif);
+  }
+  textarea#note:focus{background-color:var(--gold-soft);}
+
+  /* ---------- links ---------- */
+  .links{display:flex;flex-direction:column;gap:12px;}
+
+  /* today's praise: youtube preview card */
+  a.yt-card{
+    display:block;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:var(--paper-2);
+    color:var(--ink);
+    text-decoration:none;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  a.yt-card[hidden]{display:none;}
+  a.yt-card:active{border-color:var(--seal);}
+  a.yt-card:focus-visible{outline:2px solid var(--seal);outline-offset:3px;}
+  .yt-thumb{
+    position:relative;
+    display:block;
+    padding-top:56.25%; /* 16:9 */
+    background:var(--paper-3);
+    overflow:hidden;
+  }
+  .yt-thumb img{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .yt-thumb::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(20,18,16,.42), rgba(20,18,16,.06) 42%, rgba(20,18,16,0) 70%);
+    pointer-events:none;
+  }
+  .yt-play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;z-index:1;
+  }
+  .yt-play i{
+    width:58px;height:58px;border-radius:50%;
+    background:rgba(24,20,17,.58);
+    border:1.5px solid rgba(253,247,236,.9);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px -6px rgba(0,0,0,.6);
+  }
+  .yt-play svg{width:20px;height:20px;fill:#FDF7EC;margin-left:3px;display:block;}
+  .yt-badge{
+    position:absolute;left:12px;bottom:11px;z-index:1;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:3px 8px 3px 6px;border-radius:999px;
+    background:rgba(20,18,16,.62);
+    color:#FDF7EC;font-size:10px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;
+  }
+  .yt-badge svg{width:13px;height:13px;display:block;}
+  .yt-meta{display:block;padding:12px 14px 14px;}
+  .yt-meta .k{
+    display:block;font-size:10px;font-weight:600;letter-spacing:.16em;
+    color:var(--ink-faint);text-transform:uppercase;
+  }
+  .yt-meta .v{
+    display:block;font-family:var(--serif);font-size:15.5px;line-height:1.45;
+    margin-top:4px;color:var(--ink);
+  }
+  .yt-meta .ch{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    margin-top:7px;font-size:11.5px;color:var(--ink-soft);
+  }
+  .yt-meta .ch .name{font-weight:600;color:var(--ink-soft);}
+  .yt-meta .ch .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-faint);opacity:.8;}
+  .yt-meta .ch .host{font-family:var(--ui);letter-spacing:.02em;color:var(--ink-faint);}
+  .yt-meta .ch .go{margin-left:auto;color:var(--ink-faint);}
+  .yt-meta .ch .go svg{width:13px;height:13px;display:block;}
+
+  a.prompt-link{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 14px;
+    border-radius:999px;
+    border:1px dashed var(--gold);
+    color:var(--gold);
+    background:var(--gold-soft);
+    font-size:12.5px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;
+    text-align:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  a.prompt-link:active{opacity:.85;}
+  a.prompt-link .sp{font-size:13px;line-height:1;}
+
+  footer.foot{
+    margin-top:26px;padding-top:16px;
+    border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:10.5px;letter-spacing:.1em;color:var(--ink-faint);
+    text-transform:uppercase;
+  }
+  footer.foot .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-faint);}
+
+  /* ---------- praise (embed) ---------- */
+  .yt-wrap{
+    position:relative;width:100%;padding-top:56.25%; /* 16:9 */
+    border-radius:14px;overflow:hidden;background:#0B0B0C;
+    border:1px solid var(--line);
+  }
+  .yt-wrap iframe{
+    position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+  }
+  .yt-meta2{margin:12px 0 0;}
+  .yt-meta2 .yt-v{
+    font-family:var(--serif);font-size:15px;line-height:1.5;
+    margin:0;color:var(--ink);word-break:keep-all;
+  }
+  .yt-meta2 .yt-ch{
+    font-size:11.5px;color:var(--ink-faint);margin:5px 0 0;letter-spacing:.02em;
+  }
+  a.yt-out{
+    margin-top:13px;display:inline-flex;align-items:center;gap:8px;
+    padding:10px 15px;border-radius:999px;
+    border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);
+    font-size:12.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  a.yt-out:active{border-color:var(--seal);color:var(--seal);}
+  a.yt-out svg{width:15px;height:15px;display:block;opacity:.85;}
+
+  /* ---------- install / home link ---------- */
+  [hidden]{display:none !important;}
+  .install-desc{
+    font-family:var(--serif);font-size:13.5px;line-height:1.85;
+    color:var(--ink-soft);margin:0 0 14px;word-break:keep-all;
+  }
+  .install-btn{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:.01em;
+    padding:13px 16px;border-radius:13px;
+    border:1px solid #243447;background:#243447;color:#FBF6EA;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .15s ease,opacity .2s ease;
+  }
+  .install-btn:active{transform:scale(.985);}
+  .install-btn svg{width:16px;height:16px;flex:none;}
+  .install-ios{color:var(--ink-soft);}
+  .install-ios-lead{font-family:var(--serif);font-size:13.5px;line-height:1.7;margin:0 0 9px;word-break:keep-all;}
+  .install-ios ol{margin:0;padding-left:19px;font-size:13px;line-height:1.85;}
+  .install-ios li{margin-bottom:6px;word-break:keep-all;}
+  .install-ios li:last-child{margin-bottom:0;}
+  .install-hint{font-size:12.5px;line-height:1.75;color:var(--ink-faint);margin:0;word-break:keep-all;}
+  .install-done{font-size:13px;line-height:1.75;color:var(--seal);margin:0;word-break:keep-all;}
+  a.home-link{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    padding:12px 14px;border-radius:999px;
+    border:1px dashed var(--gold);color:var(--gold);background:var(--gold-soft);
+    font-size:12.5px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;-webkit-tap-highlight-color:transparent;
+  }
+  a.home-link:active{opacity:.85;}
+  a.home-link svg{width:14px;height:14px;display:block;}
+
+  /* ---------- wide ---------- */
+  @media (min-width:880px){
+    .wrap{padding:32px 30px calc(60px + env(safe-area-inset-bottom));}
+    header.top{padding:10px 4px 24px;}
+    .layout{
+      display:grid;
+      grid-template-columns:minmax(0,1.5fr) minmax(0,.92fr);
+      gap:22px;
+      align-items:start;
+    }
+    .side{position:sticky;top:24px;gap:18px;}
+    .card{padding:22px 24px 24px;}
+    .week-card{margin-top:0;}
+    .stamps{gap:10px;}
+    .read-row .label{font-size:13.5px;}
+  }
+  @media (min-width:880px){
+    .headgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.92fr);gap:22px;align-items:end;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="topline">
+      <span class="mark"></span>
+      <span>말씀 산책 · 유목큐티</span>
+      <span class="rule"></span>
+      <span>1년 1독 묵상</span>
+    </div>
+    <div class="headgrid">
+      <div>
+        <h1 class="date" id="headDate"></h1>
+        <p class="subtitle">말씀 앞에 서는 아침, 오늘의 은혜를 기록합니다.</p>
+      </div>
+    </div>
+    <div class="daybar" id="dayBar" role="group" aria-label="묵상 날짜"></div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== main ===== -->
+    <div class="main">
+
+      <!-- week stamps -->
+      <section class="card week-card" aria-labelledby="weekTitle">
+        <h2 class="week-title" id="weekTitle">
+          이번 주 묵상
+          <span class="count" id="weekCount">0 / 6</span>
+        </h2>
+        <div class="stamps" id="stamps"></div>
+        <button class="stamp-btn" id="stampBtn" type="button" done="false" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          <span id="stampBtnLabel">오늘 묵상 완료</span>
+        </button>
+      </section>
+
+      <!-- word -->
+      <section class="card word" aria-labelledby="wordTitle">
+        <p class="ref" id="wordRef"></p>
+        <h2 class="word-title" id="wordTitle"></h2>
+        <div class="word-rule"><span class="l"></span><span class="d"></span><span class="l"></span></div>
+
+        <div class="verses collapsed" id="verses"></div>
+        <button class="toggle" id="verseToggle" type="button" open="false" aria-expanded="false" aria-controls="verses">
+          <span id="toggleLabel">본문 전체 보기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+      </section>
+
+      <!-- meditation -->
+      <section class="card" aria-labelledby="medTitle">
+        <h2 class="section-title" id="medTitle">묵상 <span class="en">Meditation</span></h2>
+        <div class="prose" id="meditation"></div>
+      </section>
+
+      <!-- prayer -->
+      <section class="card" aria-labelledby="prayTitle">
+        <h2 class="section-title" id="prayTitle">기도 <span class="en">Prayer</span></h2>
+        <div class="prayer" id="prayer"></div>
+      </section>
+
+      <!-- praise (youtube embed, plays inside the app) -->
+      <section class="card praise" aria-labelledby="praiseTitle">
+        <h2 class="section-title" id="praiseTitle">오늘의 찬양 <span class="en">Praise</span></h2>
+        <div class="yt-wrap" id="ytWrap">
+          <iframe id="ytFrame" src="" title="오늘의 찬양" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="yt-meta2">
+          <p class="yt-v" id="ytTitle"></p>
+          <p class="yt-ch" id="ytChannel"></p>
+        </div>
+        <a class="yt-out" id="ytOut" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.2 3.6z"/></svg>
+          <span>유튜브에서 크게 보기</span>
+        </a>
+      </section>
+
+    </div>
+
+    <!-- ===== side ===== -->
+    <div class="side">
+
+      <!-- reading checklist -->
+      <section class="card" aria-labelledby="readTitle">
+        <div class="read-head">
+          <h2 id="readTitle">1년 1독 · 오늘의 성경읽기</h2>
+          <span class="pct" id="readPct">0 / 4</span>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="readBar"></i></div>
+        <div class="read-list" id="readList"></div>
+      </section>
+
+      <!-- note -->
+      <section class="card note-card" aria-labelledby="noteTitle">
+        <h2 class="section-title" id="noteTitle">나의 한 줄 묵상 · 기도 메모 <span class="note-flag" id="noteFlag">저장됨</span></h2>
+        <textarea id="note" rows="5" placeholder="오늘 말씀 앞에서 붙든 한 줄, 기도 제목을 적어 두세요." aria-labelledby="noteTitle"></textarea>
+      </section>
+
+      <!-- install as app -->
+      <section class="card install-card" id="installCard" aria-labelledby="installTitle">
+        <h2 class="section-title" id="installTitle">홈 화면에 앱으로 설치 <span class="en">Install</span></h2>
+        <p class="install-desc">홈 화면에 추가하면 앱처럼 전체 화면으로 열리고, 한 번 열어 둔 뒤에는 인터넷이 없어도 말씀과 묵상을 볼 수 있습니다.</p>
+        <button class="install-btn" id="installBtn" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 9.5L12 14l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
+          <span>홈 화면에 앱으로 설치</span>
+        </button>
+        <div class="install-ios" id="installIos" hidden>
+          <p class="install-ios-lead"><strong>Safari</strong>에서 아래 순서로 추가하세요.</p>
+          <ol>
+            <li>화면 아래 <strong>공유</strong> 버튼을 누릅니다.</li>
+            <li><strong>홈 화면에 추가</strong>를 선택합니다.</li>
+            <li>오른쪽 위 <strong>추가</strong>를 누릅니다.</li>
+          </ol>
+        </div>
+        <p class="install-hint" id="installHint" hidden></p>
+        <p class="install-done" id="installDone" hidden>이미 홈 화면에 설치되어 있습니다. <strong>말씀 산책</strong> 아이콘으로 열 수 있습니다.</p>
+      </section>
+
+      <a class="home-link" href="https://promisesigi-del.github.io/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>개인 홈페이지로 돌아가기</span>
+      </a>
+
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>유목큐티</span>
+    <span class="dot"></span>
+    <span id="footDate"></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- days: newest first. One entry per 묵상 day. ---- */
+  var DAYS = [
+ {
+  "date": "2026-12-16",
+  "scripture": "에스겔서 29장 1–21절",
+  "title": "애굽이라는 갈대 지팡이, 오직 주님만 의지하는 믿음",
+  "verses": [
+   [
+    "1",
+    "열째 해 열째 달 열두째 날에 여호와의 말씀이 내게 임하여 이르시되"
+   ],
+   [
+    "2",
+    "인자야 너는 애굽의 바로 왕과 온 애굽으로 얼굴을 향하고 예언하라"
+   ],
+   [
+    "3",
+    "너는 말하여 이르기를 주 여호와께서 이같이 말씀하시되 애굽의 바로 왕이여 내가 너를 대적하노라 너는 자기의 강들 가운데에 누운 큰 악어라 스스로 이르기를 나의 이 강은 내 것이라 내가 나를 위하여 만들었다 하는도다"
+   ],
+   [
+    "4",
+    "내가 갈고리로 네 아가미를 꿰고 너의 강의 고기가 네 비늘에 붙게 하고 네 비늘에 붙은 강의 모든 고기와 함께 너를 너의 강들 가운데에서 끌어내고"
+   ],
+   [
+    "5",
+    "너와 너의 강의 모든 고기를 들에 던지리니 네가 지면에 떨어지고 다시는 거두거나 모으지 못할 것은 내가 너를 들짐승과 공중의 새의 먹이로 주었음이라"
+   ],
+   [
+    "6",
+    "애굽의 모든 주민이 내가 여호와인 줄을 알리라 애굽은 본래 이스라엘 족속에게 갈대 지팡이라"
+   ],
+   [
+    "7",
+    "그들이 너를 손으로 잡은즉 네가 부러져서 그들의 모든 어깨를 찢었고 그들이 너를 의지한즉 네가 부러져서 그들의 모든 허리가 흔들리게 하였느니라"
+   ],
+   [
+    "8",
+    "그러므로 주 여호와께서 이같이 말씀하셨느니라 내가 칼이 네게 임하게 하여 네게서 사람과 짐승을 끊은즉"
+   ],
+   [
+    "9",
+    "애굽 땅이 사막과 황무지가 되리니 내가 여호와인 줄을 그들이 알리라 네가 스스로 이르기를 이 강은 내 것이라 내가 만들었다 하도다"
+   ],
+   [
+    "10",
+    "그러므로 내가 너와 네 강들을 쳐서 애굽 땅 믹돌에서부터 수에네 곧 구스 지경까지 황폐한 황무지 곧 사막이 되게 하리니"
+   ],
+   [
+    "11",
+    "그 가운데로 사람의 발도 지나가지 아니하며 짐승의 발도 지나가지 아니하고 거주하는 사람이 없이 사십 년이 지날지라"
+   ],
+   [
+    "12",
+    "내가 애굽 땅을 황폐한 나라들 같이 황폐하게 하며 애굽 성읍도 사막이 된 나라들의 성읍 같이 사십 년 동안 황폐하게 하고 애굽 사람들은 각국 가운데로 흩으며 여러 민족 가운데로 헤치리라"
+   ],
+   [
+    "13",
+    "주 여호와께서 이같이 말씀하셨느니라 사십 년 끝에 내가 만민 중에 흩은 애굽 사람을 다시 모아 내되"
+   ],
+   [
+    "14",
+    "애굽의 사로잡힌 자들을 돌이켜 바드로스 땅 곧 그 고국 땅으로 돌아가게 할 것이라 그들이 거기에서 미약한 나라가 되되"
+   ],
+   [
+    "15",
+    "나라 가운데에 지극히 미약한 나라가 되어 다시는 나라들 위에 스스로 높이지 못하리니 내가 그들을 감하여 다시는 나라들을 다스리지 못하게 할 것임이라"
+   ],
+   [
+    "16",
+    "그들이 다시는 이스라엘 족속의 의지가 되지 못할 것이요 이스라엘 족속은 돌이켜 그들을 바라보지 아니하므로 그 죄악이 기억되지 아니하리니 내가 여호와인 줄을 그들이 알리라 하셨다 하라"
+   ],
+   [
+    "17",
+    "스물일곱째 해 첫째 달 초하루에 여호와의 말씀이 내게 임하여 이르시되"
+   ],
+   [
+    "18",
+    "인자야 바벨론의 느부갓네살 왕이 그의 군대로 두로를 치게 할 때에 크게 수고하여 모든 머리털이 무지러졌고 모든 어깨가 벗어졌으나 그와 군대가 그 수고한 대가를 두로에서 얻지 못하였느니라"
+   ],
+   [
+    "19",
+    "그러므로 주 여호와께서 이같이 말씀하셨느니라 내가 애굽 땅을 바벨론의 느부갓네살 왕에게 넘기리니 그가 그 무리를 잡아가며 물건을 노략하며 빼앗아 갈 것이라 이것이 그 군대의 보상이 되리라"
+   ],
+   [
+    "20",
+    "그들의 수고는 나를 위하여 함인즉 그 대가로 내가 애굽 땅을 그에게 주었느니라 주 여호와의 말씀이니라"
+   ],
+   [
+    "21",
+    "그 날에 나는 이스라엘 족속에게 한 뿔이 돋아나게 하고 나는 또 네가 그들 가운데에서 입을 열게 하리니 내가 여호와인 줄을 그들이 알리라"
+   ]
+  ],
+  "meditation": [
+   "한 주의 터닝포인트인 수요일 아침입니다. 다시 흐리고 비가 오는 날씨 가운데서도 따뜻한 사랑으로 우리를 안으시는 풍성한 하나님의 은혜를 기억하며, 오늘도 이 말씀의 반석 위에 믿음의 기초를 세우고, 일어나 믿음의 한 걸음을 내딛는 저와 여러분이 되시기를 기도합니다.",
+   "산에 오르다 보면 길가에 떨어진 나뭇가지를 주워 지팡이 삼아 짚고 가는 분들을 종종 봅니다. 처음에는 제법 든든합니다. 그런데 가파른 내리막에서 그 가지에 온몸의 무게를 싣는 순간, ‘뚝’ 하고 부러지면서 오히려 몸이 앞으로 쏠려 크게 다칠 뻔한 경험을 하신 분도 계실 것입니다. 겉보기에 멀쩡해도 속이 비었거나 말라 버린 가지였던 것이지요. 의지할 것이 필요할 때, 무엇을 붙잡느냐가 그렇게 중요합니다.",
+   "에스겔 29장부터는 이스라엘이 위기 때마다 가장 힘껏 의지하려 했던 강대국 ‘애굽’과 ‘바로 왕’을 향한 하나님의 심판의 말씀을 우리에게 이야기합니다. 하나님께서는 나일강 유역의 풍요와 권세를 누리던 바로 왕을 가리켜 ‘강들 가운데에 누운 큰 악어’라 부르십니다. 바로는 스스로 이렇게 교만히 외쳤습니다. “나의 이 강은 내 것이라 내가 나를 위하여 만들었다.” 생명의 젖줄인 나일강은 창조주 하나님께서 만드신 것임에도, 마치 자기가 주인이고 창조주인 양 착각했던 것입니다. 그러나 하나님께서는 갈고리로 그 아가미를 꿰어 들판에 던져 버리시듯, 애굽의 교만을 철저히 꺾고 사십 년 동안 황폐하게 하여 지극히 미약한 나라로 낮추시겠다고 선언하십니다.",
+   "왜 하나님께서 애굽을 심판하려 하십니까? 그것은 이스라엘은 어려움이 닥칠 때마다 전능하신 하나님께 무릎 꿇기보다 눈에 보이는 애굽의 군사력과 재력을 붙들었기 때문입니다. 하지만 하나님 없는 세상의 힘은 결국 ‘갈대 지팡이’에 불과했습니다. 애굽을 의지할수록 이스라엘은 안전해지기는커녕 어깨가 찢기고 허리가 흔들리는 더 큰 고통과 배신만을 겪어야 했습니다. 하나님께서 애굽을 지극히 미약한 나라로 낮추신 이유도, 당신의 백성이 다시는 그 헛된 갈대 지팡이를 바라보지 않고 오직 여호와 하나님만 의지하게 하려 하심이었습니다.",
+   "세상의 힘과 조건은 든든해 보이지만, 우리 삶의 무게를 실을 수 있는 참된 지팡이가 되지는 못합니다. 오직 우리에게 구원의 뿔이 되어 주시고 영원히 흔들리지 않는 반석이 되시는 하나님 한 분만이 우리가 온전히 의지할 분이십니다. 오늘 하루, 결국 부러질 갈대 지팡이를 내려놓고 오직 주님의 강한 손을 붙잡고, 이 모든 것이 하나님의 은혜임을 고백하며 이 말씀의 반석 위에 믿음의 기초를 세우고 믿음의 한 걸음을 내딛는 저와 여러분이 되시기를 마음 모아 기도합니다."
+  ],
+  "prayer": [
+   "사랑과 은혜가 풍성하신 하나님 아버지, 오늘 아침에도 저희들을 사랑해 주셔서 이 말씀앞에 서게 하심에 감사드립니다. 우리 가 누려왔던 이 모든 것들이 사실 하나님의 은혜와 선물임을 알면서도 세상의 것들을 의지하려 했던 우리의 어리석음을 용서하여 주옵소서. 이제는 부러지고 사라질 세상의 것을 내려놓고, 오직 온 역사를 다스리시며 우리에게 구원의 한 뿔을 돋아나게 하시는 여호와 하나님 한 분만을 온전히 의지하는 믿음의 사람이 되게 하옵소서.",
+   "그 크신 하나님의 사랑이 우리에게 나타난 바 된 성탄의 계절을 지나가고 있습니다. 다시 한번 이 풍성한 은혜 앞에 나아가 하나님의 크신 은혜와 성령으로 충만하게 하시되, 연약한 우리의 힘이 되시고, 꺾이지 않는 구원이 되시는 주님을 날마다 붙들게 하옵소서.",
+   "원치 않는 질병과 삶의 무게로 인해 어려운 성도들에게 새 힘을 더하시되, 다시 독수리가 날개치며 올라감 같은 새 힘을 더하시어 회복의 은혜로 주님을 예배하게 하옵소서. 또 함께 기도하는 성도들의 간구에 응답하시어 다시 기쁨이 충만하게 하옵소서.",
+   "오늘 수요 기도회가 있습니다. 한 주의 절반을 지나가며, 다시 주님의 부르심에 순종하여 말씀과 기도의 자리에 나아갈 때, 세상의 갈대 지팡이를 내려놓고 오직 주님으로 인해 새 힘과 위로를 얻는 복된 시간이 되게 하옵소서.",
+   "오늘 하루, 흔들리지 않는 주님의 손을 굳게 잡고, 이 말씀의 반석위에 믿음의 기초를 세우고, 믿음의 한 걸음을 내딛는 저희들이 되기를 소원하옵고, 우리의 영원한 구원의 뿔이 되시는 예수 그리스도의 이름으로 기도합니다. <span class=\"amen\">아멘.</span>"
+  ],
+  "reading": [
+   "민수기 24-25장",
+   "시편 66-68편",
+   "이사야 14-15장",
+   "베드로전서 2-3장"
+  ],
+  "youtube": {
+   "url": "https://youtu.be/ufUZPHYXvXg?si=U_VDHvMC45LT7GVG",
+   "title": "성탄찬양 메들리 (천사들의 노래가, 참 반가운 성도여, 기뻐하며 경배하세)",
+   "channel": "투 미니스트리 To. Ministry",
+   "thumb": "yt-thumb-2026-12-16.jpg"
+  }
+ },
+ {
+  "date": "2026-12-15",
+  "scripture": "에스겔서 28장 1–26절",
+  "title": "두로 왕의 교만, 겸손의 왕으로 오신 예수",
+  "verses": [
+   [
+    "1",
+    "또 여호와의 말씀이 내게 임하여 이르시되"
+   ],
+   [
+    "2",
+    "인자야 너는 두로 왕에게 이르기를 주 여호와께서 이같이 말씀하시되 네 마음이 교만하여 말하기를 나는 신이라 내가 하나님의 자리 곧 바다 가운데에 앉아 있다 하도다 네 마음이 하나님의 마음 같은 체할지라도 너는 사람이요 신이 아니거늘"
+   ],
+   [
+    "3",
+    "네가 다니엘보다 지혜로워서 은밀한 것을 깨닫지 못할 것이 없다 하고"
+   ],
+   [
+    "4",
+    "네 지혜와 총명으로 재물을 얻었으며 금과 은을 곳간에 저축하였으며"
+   ],
+   [
+    "5",
+    "네 큰 지혜와 네 무역으로 재물을 더하고 그 재물로 말미암아 네 마음이 교만하였도다"
+   ],
+   [
+    "6",
+    "그러므로 주 여호와께서 이같이 말씀하셨느니라 네 마음이 하나님의 마음 같은 체하였으니"
+   ],
+   [
+    "7",
+    "그런즉 내가 이방인 곧 여러 나라의 강포한 자를 거느리고 와서 너를 치리니 그들이 칼을 빼어 네 지혜의 아름다운 것을 치며 네 영화를 더럽히며"
+   ],
+   [
+    "8",
+    "또 너를 구덩이에 빠뜨려서 너를 바다 가운데에서 죽임을 당한 자의 죽음 같이 바다 가운데에서 죽게 할지라"
+   ],
+   [
+    "9",
+    "네가 너를 죽이는 자 앞에서도 내가 하나님이라고 말하겠느냐 너를 치는 자들 앞에서 사람일 뿐이요 신이 아니라"
+   ],
+   [
+    "10",
+    "네가 이방인의 손에서 죽기를 할례 받지 않은 자의 죽음 같이 하리니 내가 말하였음이니라 주 여호와의 말씀이니라 하셨다 하라"
+   ],
+   [
+    "11",
+    "여호와의 말씀이 또 내게 임하여 이르시되"
+   ],
+   [
+    "12",
+    "인자야 두로 왕을 위하여 슬픈 노래를 지어 그에게 이르기를 주 여호와의 말씀에 너는 완전한 도장이었고 지혜가 충족하며 온전히 아름다웠도다"
+   ],
+   [
+    "13",
+    "네가 옛적에 하나님의 동산 에덴에 있어서 각종 보석 곧 홍보석과 황보석과 금강석과 황옥과 홍마노와 창옥과 청보석과 남보석과 홍옥과 황금으로 단장하였음이여 네가 지음을 받던 날에 너를 위하여 소고와 비파가 준비되었도다"
+   ],
+   [
+    "14",
+    "너는 기름 부음을 받고 지키는 그룹임이여 내가 너를 세우매 네가 하나님의 성산에 있어서 불타는 돌들 사이에 왕래하였도다"
+   ],
+   [
+    "15",
+    "네가 지음을 받던 날로부터 네 모든 길에 완전하더니 마침내 네게서 불의가 드러났도다"
+   ],
+   [
+    "16",
+    "네 무역이 많으므로 네 가운데에 강포가 가득하여 네가 범죄하였도다 너 지키는 그룹아 그러므로 내가 너를 더럽게 여겨 하나님의 산에서 쫓아냈고 불타는 돌들 사이에서 멸하였도다"
+   ],
+   [
+    "17",
+    "네가 아름다우므로 마음이 교만하였으며 네가 영화로우므로 네 지혜를 더럽혔음이여 내가 너를 땅에 던져 왕들 앞에 두어 그들의 구경 거리가 되게 하였도다"
+   ],
+   [
+    "18",
+    "네가 죄악이 많고 무역이 불의하므로 네 모든 성소를 더럽혔음이여 내가 네 가운데에서 불을 내어 너를 사르게 하고 너를 보고 있는 모든 자 앞에서 너를 땅 위에 재가 되게 하였도다"
+   ],
+   [
+    "19",
+    "만민 중에 너를 아는 자가 너로 말미암아 다 놀랄 것임이여 네가 공포의 대상이 되고 네가 영원히 다시 있지 못하리로다 하셨다 하라"
+   ],
+   [
+    "20",
+    "여호와의 말씀이 또 내게 임하여 이르시되"
+   ],
+   [
+    "21",
+    "인자야 너는 얼굴을 시돈으로 향하고 그에게 예언하라"
+   ],
+   [
+    "22",
+    "너는 이르기를 주 여호와께서 이같이 말씀하시되 시돈아 내가 너를 대적하나니 네 가운데에서 내 영광이 나타나리라 하셨다 하라 내가 그 가운데에서 심판을 행하여 내 거룩함을 나타낼 때에 무리가 나를 여호와인 줄을 알지라"
+   ],
+   [
+    "23",
+    "내가 그에게 전염병을 보내며 그의 거리에 피가 흐르게 하리니 사방에서 오는 칼에 상한 자가 그 가운데에 엎드러질 것인즉 무리가 나를 여호와인 줄 알겠고"
+   ],
+   [
+    "24",
+    "이스라엘 족속에게는 그 사방에서 그들을 멸시하는 자 중에 찌르는 가시와 아프게 하는 가시가 다시는 없으리니 내가 주 여호와인 줄 그들이 알리라"
+   ],
+   [
+    "25",
+    "주 여호와께서 이같이 말씀하셨느니라 내가 여러 민족 가운데에 흩어져 있는 이스라엘 족속을 모으고 그들로 말미암아 여러 나라의 눈 앞에서 내 거룩함을 나타낼 때에 그들이 고국 땅 곧 내 종 야곱에게 준 땅에 거주할지라"
+   ],
+   [
+    "26",
+    "그들이 그 가운데에 평안히 살면서 집을 건축하며 포도원을 만들고 그들의 사방에서 멸시하던 모든 자를 내가 심판할 때에 그들이 평안히 살며 내가 그 하나님 여호와인 줄 그들이 알리라"
+   ]
+  ],
+  "meditation": [
+   "화요일 아침을 시작합니다. 아직 매서운 한파가 닥친 겨울은 아니지만, 이 어중간한 추위로 인해 건강을 잘 챙기시기를 바랍니다. 그리고 오늘도 이 말씀의 반석 위에 믿음의 기초를 세우고, 일어나 믿음의 한 걸음을 내딛는 저와 여러분이 되시기를 기도합니다.",
+   "우리는 ‘잘되면 내탓, 못되면 조상탓’을 하며 살아갑니다. 그런데 사실 이 모든 것은 하나님의 인도하심 아래 있다는 것을 우리는 기억해야 합니다. 더 중요한 것은 이 모든 것이 하나님의 은혜라는 사실을 알면서도 사업이 번창하거나 투자에 성공하고, 남들보다 뛰어난 재능으로 인정받기 시작할 때 우리는 쉽게 ‘내가 잘 해서’라는 착각에 빠집니다. 하지만 인생에서 예기치 못한 작은 질병이나 사고 하나만 찾아와도, 우리가 얼마나 연약한 존재인지 금세 깨닫고 맙니다.",
+   "오늘 본문 에스겔 28장에 등장하는 두로왕도 그런 모습입니다 그는 뛰어난 지혜와 활발한 무역으로 금과 은을 곳간에 가득 쌓아 올렸습니다. 모든 일이 뜻대로 풀리고 세상의 부와 영광이 손안에 쥐어지자, 마침내 그의 마음은 도를 넘어 스스로 이렇게 외치기에 이릅니다. “나는 신이라 내가 하나님의 자리 곧 바다 가운데에 앉아 있다.” 그러나 하나님께서는 그의 교만을 단 한 문장으로 단호하게 깨뜨리십니다. “네 마음이 하나님의 마음 같은 체할지라도 너는 사람이요 신이 아니거늘.”",
+   "그런데 이 성탄의 계절에 우리가 기다리는 예수님은 정반대의 길을 걸으셨습니다. 두로 왕은 사람이면서 신이라 했지만, 예수님은 하나님의 본체이시나 하나님과 동등됨을 취할 것으로 여기지 않으시고, 자기를 비워 종의 형체를 가지고 사람이 되어 오셨습니다. 스스로를 높인 자는 땅에 던져졌고, 스스로를 낮추신 분은 하나님께서 지극히 높이셨습니다. 그리고 본문 마지막에서 하나님께서는 흩어진 당신의 백성을 모으셔서, 찌르는 가시가 다시는 없는 땅에서 집을 짓고 포도원을 일구며 평안히 살게 하겠다고 약속하십니다.",
+   "신앙의 출발은 내가 하나님의 은혜 없이는 단 하루도 설 수 없는 연약한 사람임을 정직하게 인정하는 데서 부터 시작됩니다. 오늘 하루, 내 삶의 주인 노릇하려던 교만한 마음을 내려놓기를 원합니다. 모든 좋은 것이 위로부터 내려온 은혜임을 겸손히 고백하고, 오직 참된 평안을 주시는 하나님 한 분만을 의지하기를 소망하며, 이 말씀의 반석 위에 믿음의 기초를 세우고 믿음의 한 걸음을 내딛는 저와 여러분이 되시기를 마음 모아 기도합니다."
+  ],
+  "prayer": [
+   "사랑과 은혜가 풍성하신 하나님 아버지, 다시 하루를 시작하며 오늘도 이 말씀앞에 서게 하심에 감사드립니다. 세상에서 정신없이 살아가면서도 모든 것이 내 손안에 있다는 착각으로 하나님을 멀리하던 우리의 어리석음을 용서하여 주시고, 우리에게 있는 지혜와 재물과 건강과 경험이 모두 주님께 받은 선물임을 고백하며, 그 선물로 말미암아 마음이 높아지지 않게 하시고, 받은 은혜를 날마다 감사로 돌려드리게 하옵소서.",
+   "우리를 위해 이 땅에 오신 주님의 사랑을 기억하는 성탄의 계절을 지나가고 있습니다. 하나님의 크신 사랑과 예수 그리스도의 놀라운 은혜를 묵상하며, 우리도 주님과 같이 은혜를 흘려내는 아름다운 은혜의 통로가 되게 하옵소서.",
+   "원치 않는 질병과 삶의 무거운 짐으로 탄식하며 눈물 흘리는 성도들을 긍휼히 여겨 주시옵소서. 추운 날씨 속에 성도들의 건강을 지켜 주시고, 회복을 명하시는 하나님의 은혜로 다시 참된 회복과 기쁨의 찬송을 부르며 주님을 예배하게 하옵소서. 함께 마음을 모아 기도하는 성도들의 간구에 주님의 때에 선히 응답하여 주시어 은혜와 성령으로 충만하게 하옵소서.",
+   "오늘 한 영혼 전도팀의 전도와 루디아 기도회가 있습니다. 흐리고 쌀쌀한 날씨 속에서도 영혼을 사랑하는 마음으로 발걸음을 내딛는 손길들과 교회를 위해 무릎 꿇는 기도의 자리를 주님께서 친히 붙들어 주시고, 그 헌신과 수고위에 하늘의 따뜻한 위로와 아름다운 복음의 열매를 풍성히 맺게 하옵소서.",
+   "오늘 하루, 겸손히 우리의 자리에서 하나님께서 베풀어 주신 풍성한 은혜를 기억하고, 그 사랑으로 우리의 믿음을 고백하며 주님앞에 나아가기를 소원하옵고, 우리에게 참된 겸손의 왕으로 찾아 오신 예수 그리스도의 이름으로 기도합니다. <span class=\"amen\">아멘.</span>"
+  ],
+  "reading": [
+   "민수기 22-23장",
+   "시편 62-65편",
+   "이사야 11-13장",
+   "야고보서 5장 - 베드로전서 1장"
+  ],
+  "youtube": {
+   "url": "https://youtu.be/1PTVezCer0k?si=2c-9szQoDL_LxjgN",
+   "title": "성탄찬양메들리 2",
+   "channel": "WAYHOME",
+   "thumb": "yt-thumb.jpg"
+  }
+ }
+];
+
+  var WD = ["일","월","화","수","목","금","토"];
+  var byDate = {};
+  DAYS.forEach(function(d){ byDate[d.date] = d; });
+  var LATEST = DAYS[0].date;
+  var cur = LATEST;
+
+  var NS = "qt:";   /* keeps this app's records apart on the shared origin */
+  function get(k){
+    try { return window.localStorage.getItem(NS + k); } catch(e){ return null; }
+  }
+  function set(k,v){
+    try { window.localStorage.setItem(NS + k, v); return true; } catch(e){ return false; }
+  }
+  function del(k){
+    try { window.localStorage.removeItem(NS + k); } catch(e){}
+  }
+  function isOn(v){
+    if (v === null || v === undefined) return false;
+    var s = String(v).trim();
+    return s !== "" && s !== "0" && s !== "false";
+  }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function dateObj(s){
+    var p = s.split("-");
+    return new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+  }
+  function addDays(s, n){
+    var d = dateObj(s);
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0,10);
+  }
+  function dow(s){ return dateObj(s).getUTCDay(); }
+  function md(s){
+    var p = s.split("-");
+    return (+p[1]) + "." + p[2];
+  }
+  function krDate(s){
+    var p = s.split("-");
+    return p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일";
+  }
+
+  var el = {
+    headDate: document.getElementById("headDate"),
+    dayBar: document.getElementById("dayBar"),
+    stamps: document.getElementById("stamps"),
+    weekCount: document.getElementById("weekCount"),
+    stampBtn: document.getElementById("stampBtn"),
+    stampBtnLabel: document.getElementById("stampBtnLabel"),
+    wordRef: document.getElementById("wordRef"),
+    wordTitle: document.getElementById("wordTitle"),
+    verses: document.getElementById("verses"),
+    toggle: document.getElementById("verseToggle"),
+    toggleLabel: document.getElementById("toggleLabel"),
+    meditation: document.getElementById("meditation"),
+    prayer: document.getElementById("prayer"),
+    readList: document.getElementById("readList"),
+    readPct: document.getElementById("readPct"),
+    readBar: document.getElementById("readBar"),
+    note: document.getElementById("note"),
+    noteFlag: document.getElementById("noteFlag"),
+    ytWrap: document.getElementById("ytWrap"),
+    ytFrame: document.getElementById("ytFrame"),
+    ytTitle: document.getElementById("ytTitle"),
+    ytChannel: document.getElementById("ytChannel"),
+    ytOut: document.getElementById("ytOut"),
+    footDate: document.getElementById("footDate")
+  };
+
+  /* ---------- day tabs ---------- */
+  function renderDayBar(){
+    var html = "";
+    DAYS.forEach(function(d){
+      var on = (d.date === cur);
+      html += '<button class="daytab" type="button" data-day="' + d.date + '"' +
+        ' aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="dnum">' + md(d.date) + '</span>' +
+        '<span class="dwd">' + WD[dow(d.date)] + '</span>' +
+        (d.date === LATEST ? '<span class="now">오늘</span>' : '') +
+        '</button>';
+    });
+    el.dayBar.innerHTML = html;
+  }
+  el.dayBar.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".daytab") : null;
+    if (!b) return;
+    var d = b.getAttribute("data-day");
+    if (d && byDate[d] && d !== cur) show(d);
+  });
+
+  /* ---------- week stamps ---------- */
+  function weekOf(day){
+    var dh = (dow(day) + 6) % 7;      /* Monday = 0 */
+    var mon = addDays(day, -dh);
+    return [0,1,2,3,4,5].map(function(i){ return addDays(mon, i); });
+  }
+  var justStamped = false;
+
+  function renderStamps(){
+    var week = weekOf(cur);
+    var count = 0;
+    var html = "";
+    week.forEach(function(day){
+      var exists = !!byDate[day];
+      var done = isOn(get("done:" + day));
+      if (done) count++;
+      var cls = "stamp" + (done ? " done" : "") + (day === cur ? " today" : "");
+      var tag = exists ? "button" : "div";
+      html += "<" + tag + ' class="' + cls + '" data-day="' + day + '"' +
+        (exists ? ' type="button" aria-pressed="' + (done ? "true" : "false") + '"' : ' disabled aria-hidden="true"') +
+        '>' +
+        '<span class="disc">' +
+          '<span class="glyph">' + WD[dow(day)] + '</span>' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>' +
+        '</span>' +
+        '<span class="wd">' + WD[dow(day)] + '</span><span class="dt">' + md(day) + '</span>' +
+        "</" + tag + ">";
+    });
+    el.stamps.innerHTML = html;
+    el.weekCount.textContent = count + " / " + week.length;
+
+    if (justStamped){
+      var st = el.stamps.querySelector('.stamp[data-day="' + cur + '"]');
+      if (st){
+        st.classList.add("just");
+        window.setTimeout(function(){ st.classList.remove("just"); }, 560);
+      }
+    }
+    justStamped = false;
+
+    var todayDone = isOn(get("done:" + cur));
+    el.stampBtn.setAttribute("done", todayDone ? "true" : "false");
+    el.stampBtn.setAttribute("aria-pressed", todayDone ? "true" : "false");
+    el.stampBtnLabel.textContent = todayDone
+      ? "묵상 완료됨 · 되돌리기"
+      : (cur === LATEST ? "오늘 묵상 완료" : "이 날 묵상 완료");
+  }
+  el.stamps.addEventListener("click", function(e){
+    var st = e.target.closest ? e.target.closest(".stamp") : null;
+    if (!st || st.disabled) return;
+    var d = st.getAttribute("data-day");
+    if (d && byDate[d] && d !== cur) show(d);
+  });
+  el.stampBtn.addEventListener("click", function(){
+    var key = "done:" + cur;
+    if (isOn(get(key))) del(key);
+    else { set(key, "1"); justStamped = true; }
+    renderStamps();
+  });
+
+  /* ---------- word ---------- */
+  function renderWord(d){
+    el.wordRef.textContent = (d.date === LATEST ? "오늘의 말씀" : "말씀") + " · " + d.scripture;
+    el.wordTitle.textContent = d.title;
+
+    var html = "";
+    d.verses.forEach(function(v, i){
+      var cls = "verse" + (i === 0 ? " v1" : (i === 1 ? " v2" : ""));
+      html += '<p class="' + cls + '"><span class="vn">' + esc(v[0]) + "</span>" + esc(v[1]) + "</p>";
+    });
+    el.verses.innerHTML = html;
+    el.verses.classList.add("collapsed");
+    el.toggle.setAttribute("open","false");
+    el.toggle.setAttribute("aria-expanded","false");
+    el.toggleLabel.textContent = "본문 " + d.verses.length + "절 전체 보기";
+  }
+  el.toggle.addEventListener("click", function(){
+    if (el.verses.classList.contains("collapsed")){
+      el.verses.classList.remove("collapsed");
+      el.toggle.setAttribute("open","true");
+      el.toggle.setAttribute("aria-expanded","true");
+      el.toggleLabel.textContent = "본문 접기";
+    } else {
+      el.verses.classList.add("collapsed");
+      el.toggle.setAttribute("open","false");
+      el.toggle.setAttribute("aria-expanded","false");
+      el.toggleLabel.textContent = "본문 " + byDate[cur].verses.length + "절 전체 보기";
+      var top = document.querySelector(".word").getBoundingClientRect().top + window.pageYOffset - 14;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  });
+
+  /* ---------- meditation / prayer ---------- */
+  function renderMeditation(d){
+    el.meditation.innerHTML = d.meditation.map(function(p){
+      return "<p>" + esc(p) + "</p>";
+    }).join("");
+  }
+  function renderPrayer(d){
+    el.prayer.innerHTML = d.prayer.map(function(p){
+      return "<p>" + p + "</p>";   /* paragraphs may carry the amen span */
+    }).join("");
+  }
+
+  /* ---------- reading checklist ---------- */
+  function renderReading(d){
+    var html = "";
+    d.reading.forEach(function(label, i){
+      var key = "read:" + d.date + ":" + i;
+      var on = isOn(get(key));
+      if (i) html += '<div class="read-sep"></div>';
+      html += '<button class="read-row' + (on ? " done" : "") + '" type="button" data-idx="' + i +
+        '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#FDF7EC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></span>' +
+        '<span class="label">' + esc(label) + "</span>" +
+        "</button>";
+    });
+    el.readList.innerHTML = html;
+    updateReadMeter();
+  }
+  function updateReadMeter(){
+    var d = byDate[cur];
+    var done = 0;
+    d.reading.forEach(function(_, i){
+      if (isOn(get("read:" + d.date + ":" + i))) done++;
+    });
+    el.readPct.textContent = done + " / " + d.reading.length;
+    el.readBar.style.width = (d.reading.length ? (done / d.reading.length * 100) : 0) + "%";
+  }
+  el.readList.addEventListener("click", function(e){
+    var row = e.target.closest ? e.target.closest(".read-row") : null;
+    if (!row) return;
+    var idx = row.getAttribute("data-idx");
+    var key = "read:" + cur + ":" + idx;
+    if (isOn(get(key))) del(key); else set(key, "1");
+    var on = isOn(get(key));
+    row.classList.toggle("done", on);
+    row.setAttribute("aria-pressed", on ? "true" : "false");
+    updateReadMeter();
+  });
+
+  /* ---------- note ---------- */
+  var timer = null, flagTimer = null, noteDay = LATEST;
+  function flushNote(){
+    if (!timer) return;
+    window.clearTimeout(timer);
+    timer = null;
+    set("note:" + noteDay, el.note.value);
+  }
+  function renderNote(d){
+    flushNote();
+    noteDay = d.date;
+    var saved = get("note:" + d.date);
+    el.note.value = (saved === null ? "" : saved);
+  }
+  el.note.addEventListener("input", function(){
+    if (timer) window.clearTimeout(timer);
+    timer = window.setTimeout(function(){
+      set("note:" + noteDay, el.note.value);
+      el.noteFlag.classList.add("on");
+      if (flagTimer) window.clearTimeout(flagTimer);
+      flagTimer = window.setTimeout(function(){ el.noteFlag.classList.remove("on"); }, 1600);
+    }, 420);
+  });
+
+  /* ---------- praise: inline youtube player ---------- */
+  function ytId(url){
+    var m = String(url || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  }
+  var ytLoaded = "";
+  function renderVideo(d){
+    var y = d.youtube || {};
+    var id = ytId(y.url);
+    el.ytTitle.textContent = y.title || "오늘의 찬양";
+    el.ytChannel.textContent = y.channel || "";
+    el.ytChannel.hidden = !y.channel;
+    el.ytOut.setAttribute("href", y.url || "https://www.youtube.com/");
+    if (!id){
+      el.ytWrap.hidden = true;
+      el.ytOut.hidden = true;
+      return;
+    }
+    el.ytWrap.hidden = false;
+    el.ytOut.hidden = false;
+    if (ytLoaded !== id){
+      el.ytFrame.setAttribute("title", "오늘의 찬양 · " + (y.title || ""));
+      el.ytFrame.setAttribute("src",
+        "https://www.youtube-nocookie.com/embed/" + id +
+        "?rel=0&modestbranding=1&playsinline=1&color=white");
+      ytLoaded = id;
+    }
+  }
+
+  /* ---------- render one day (no writes to storage) ---------- */
+  function show(day){
+    flushNote();
+    cur = day;
+    var d = byDate[day];
+    el.headDate.innerHTML = esc(krDate(day)) + ' <span class="day">' + WD[dow(day)] + "요일</span>";
+    el.footDate.textContent = krDate(day);
+    renderDayBar();
+    renderStamps();
+    renderWord(d);
+    renderMeditation(d);
+    renderPrayer(d);
+    renderReading(d);
+    renderNote(d);
+    renderVideo(d);
+    el.noteFlag.classList.remove("on");
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  /* ---------- init: newest day, read only ---------- */
+  document.getElementById("footDate").textContent = krDate(LATEST);
+  show(LATEST);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+
+  var btn = document.getElementById("installBtn");
+  var iosBox = document.getElementById("installIos");
+  var hint = document.getElementById("installHint");
+  var done = document.getElementById("installDone");
+  var deferred = null;
+
+  function standalone(){
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+           window.navigator.standalone === true;
+  }
+  function isIOS(){
+    var ua = navigator.userAgent || "";
+    return /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  }
+  function refresh(){
+    if (standalone()){
+      done.hidden = false; btn.hidden = true; iosBox.hidden = true; hint.hidden = true;
+      return;
+    }
+    if (deferred){
+      btn.hidden = false; iosBox.hidden = true; hint.hidden = true; done.hidden = true;
+      return;
+    }
+    if (isIOS()){
+      iosBox.hidden = false; btn.hidden = true; hint.hidden = true; done.hidden = true;
+      return;
+    }
+    btn.hidden = true; iosBox.hidden = true; done.hidden = true;
+    hint.hidden = false;
+    hint.textContent = "브라우저 오른쪽 위 메뉴(⋮)에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택하면 설치됩니다.";
+  }
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+    refresh();
+  });
+  window.addEventListener("appinstalled", function(){
+    deferred = null;
+    refresh();
+  });
+  btn.addEventListener("click", function(){
+    if (!deferred) return;
+    var ev = deferred;
+    deferred = null;
+    if (ev.prompt) ev.prompt();
+    if (ev.userChoice && ev.userChoice.then){
+      ev.userChoice.then(function(){ refresh(); }, function(){ refresh(); });
+    } else {
+      refresh();
+    }
+  });
+
+  refresh();
+
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
