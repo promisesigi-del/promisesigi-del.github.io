@@ -1,5 +1,5 @@
 /* 말씀 산책 service worker — offline shell for /qt/ */
-const CACHE = "qt-shell-v2";
+const CACHE = "qt-shell-v3";
 const SHELL = [
   "./",
   "./index.html",
