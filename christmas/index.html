@@ -598,21 +598,21 @@
     ctx.rotate(-Math.PI / 2 + Math.sin(t * 0.7) * 0.05);
     ctx.beginPath();
     for (var k = 0; k < 10; k++){
-      var rr = (k % 2 === 0) ? R : R * 0.46;
+      var rr = (k % 2 === 0) ? R * 1.16 : R * 0.50;
       var a = k * Math.PI / 5;
       if (k === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
       else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
     }
     ctx.closePath();
-    var sg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.1);
+    var sg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.25);
     sg.addColorStop(0, '#ffffff');
-    sg.addColorStop(0.42, '#fff0bd');
-    sg.addColorStop(1, '#ffc15a');
+    sg.addColorStop(0.45, '#fff0bd');
+    sg.addColorStop(1, '#ffbe52');
     ctx.fillStyle = sg;
     ctx.fill();
     ctx.restore();
 
-    var cs = R * 1.1;
+    var cs = R * 0.78;
     ctx.globalAlpha = 1;
     ctx.drawImage(dotSprites[1], x - cs / 2, y - cs / 2, cs, cs);
   }
