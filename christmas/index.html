@@ -223,8 +223,8 @@
     .subtitle{ margin-top: clamp(14px, 2.6vh, 28px); font-size: clamp(17px, 1.6vw, 24px); line-height: 1.95; }
 
     #treeSlot{
-      position: absolute; left: 50%; top: 9vh;
-      width: 46vw; height: 82vh; transform: translateX(-50%);
+      position: absolute; left: 50%; top: 10vh;
+      width: 46vw; height: 80vh; transform: translateX(-50%);
       margin: 0; max-width: none; min-height: 0;
     }
 
@@ -394,14 +394,14 @@
      ========================================================= */
   function coneRadius(y){
     var t = Math.max(0, 1 - y);
-    var base = 0.372 * Math.pow(t, 1.06);
+    var base = 0.415 * Math.pow(t, 1.02);
     var tier = 0.90 + 0.10 * Math.cos(y * Math.PI * 2 * 5.2 + 0.6);
     var flare = 1 + 0.05 * Math.exp(-y * 14);
     return base * tier * flare;
   }
 
   var isSmall = (Math.min(window.innerWidth, window.innerHeight) < 560);
-  var N = isSmall ? 2200 : 3600;
+  var N = isSmall ? 2500 : 4200;
   var P = {
     n: N,
     x: new Float32Array(N), y: new Float32Array(N), z: new Float32Array(N),
@@ -418,7 +418,7 @@
       var th = Math.random() * Math.PI * 2;
       var u = Math.random();
       var rr;
-      var shell = u < 0.42;
+      var shell = u < 0.5;
       if (shell) rr = rmax * (0.84 + 0.16 * Math.random());
       else rr = rmax * Math.pow(Math.random(), 0.45);
       P.x[i] = Math.cos(th) * rr;
@@ -427,7 +427,7 @@
       P.sz[i] = 1.05 + Math.pow(Math.random(), 2.2) * 2.1;
       var cw = Math.random();
       P.c[i] = cw < 0.58 ? 0 : (cw < 0.73 ? 1 : (cw < 0.90 ? 2 : 3));
-      P.a[i] = shell ? (0.62 + Math.random() * 0.36) : (0.40 + Math.random() * 0.48);
+      P.a[i] = shell ? (0.66 + Math.random() * 0.34) : (0.42 + Math.random() * 0.48);
       P.ph[i] = Math.random() * Math.PI * 2;
       P.sp[i] = 0.5 + Math.random() * 2.6;
       if (Math.random() < 0.011){
@@ -439,7 +439,7 @@
 
   var orn = [];
   (function buildOrnaments(){
-    var count = isSmall ? 46 : 66;
+    var count = isSmall ? 50 : 72;
     var palette = [0, 0, 1, 1, 2, 3, 4, 5, 6, 7, 0, 1];
     for (var i = 0; i < count; i++){
       var y = 0.05 + Math.random() * 0.86;
@@ -527,7 +527,7 @@
     var r = slot.getBoundingClientRect();
     view.cx = r.left + r.width / 2;
     view.cy = r.top + r.height / 2;
-    view.T = Math.max(140, Math.min(r.height / 1.18, r.width / 0.88));
+    view.T = Math.max(140, Math.min(r.height / 1.18, r.width / 1.0));
     view.sRef = view.T / 400;
     buildSnow();
   }
@@ -557,7 +557,7 @@
   }
 
   function drawStarAt(x, y, R, t){
-    var halo = R * (10.5 + flash * 4.5);
+    var halo = R * (9.5 + flash * 4.5);
     ctx.globalAlpha = clamp(0.62 + 0.12 * Math.sin(t * 1.9) + flash * 0.35, 0, 1);
     ctx.drawImage(starHalo, x - halo / 2, y - halo / 2, halo, halo);
 
@@ -567,7 +567,7 @@
     var rayBoost = 1 + flash * 0.9;
     for (var i = 0; i < 4; i++){
       ctx.rotate(Math.PI / 2);
-      var len = R * (5.2 + 0.5 * Math.sin(t * 2.1 + i)) * rayBoost;
+      var len = R * (4.4 + 0.45 * Math.sin(t * 2.1 + i)) * rayBoost;
       var w = R * 0.20;
       var grad = ctx.createLinearGradient(0, 0, len, 0);
       grad.addColorStop(0, 'rgba(255,240,195,0.9)');
@@ -697,8 +697,8 @@
     ctx.strokeStyle = 'rgba(170,196,255,0.10)';
     ctx.lineWidth = Math.max(2.4, 6 * sRef);
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(238,244,255,0.62)';
-    ctx.lineWidth = Math.max(0.75, 1.15 * sRef);
+    ctx.strokeStyle = 'rgba(238,244,255,0.52)';
+    ctx.lineWidth = Math.max(0.7, 0.95 * sRef);
     ctx.stroke();
 
     // 리본 위의 작은 빛 알갱이
@@ -730,7 +730,7 @@
       var opulse = 0.72 + 0.28 * Math.sin(t * ob.sp + ob.ph);
       var os = ob.sz * sRef * of;
       var spr = ornSprites[ob.c];
-      ctx.globalAlpha = Math.min(1, 0.30 * opulse * (1 + bloom * 0.5));
+      ctx.globalAlpha = Math.min(1, 0.26 * opulse * (1 + bloom * 0.5));
       ctx.drawImage(spr, osx - os * 2.6, osy - os * 2.6, os * 5.2, os * 5.2);
       ctx.globalAlpha = Math.min(1, (0.55 + 0.45 * opulse) * (0.8 + 0.2 * of) * (1 + bloom * 0.4));
       ctx.drawImage(spr, osx - os * 1.25, osy - os * 1.25, os * 2.5, os * 2.5);
@@ -746,9 +746,9 @@
     var sf = D / (D - sz2);
     var SX = cx;
     var SY = cy + (0.05 - sy2) * T * sf;
-    var starR = Math.max(10, T * 0.047) * (1 + 0.05 * Math.sin(t * 2.3));
+    var starR = Math.max(9, T * 0.040) * (1 + 0.05 * Math.sin(t * 2.3));
     starScreen.x = SX; starScreen.y = SY;
-    starScreen.r = Math.max(34, T * 0.095);
+    starScreen.r = Math.max(32, T * 0.09);
     drawStarAt(SX, SY, starR, t);
   }
 
