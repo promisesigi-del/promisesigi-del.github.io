@@ -62,6 +62,14 @@
     background: radial-gradient(125% 95% at 50% 45%, rgba(0,0,0,0) 52%, rgba(2, 4, 10, .58) 100%);
   }
 
+  /* YouTube IFrame Player — 화면을 가리지 않는 1px 숨김 호스트 */
+  .yt-host{
+    position: fixed; left: 0; bottom: 0; z-index: 0;
+    width: 1px; height: 1px; overflow: hidden;
+    opacity: .01; pointer-events: none;
+  }
+  .yt-host, .yt-host *{ width: 1px !important; height: 1px !important; border: 0 !important; margin: 0 !important; padding: 0 !important; }
+
   /* ---------- Overlay UI (portrait / mobile first) ---------- */
   .ui{
     position: fixed; inset: 0; z-index: 3; pointer-events: none;
@@ -149,6 +157,7 @@
     margin: 9px 4px 0; text-align: right;
     font-family: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", Batang, serif;
     font-size: 12.5px; letter-spacing: .02em; color: rgba(243, 222, 182, .84);
+    white-space: nowrap; word-break: keep-all;
   }
   .foot{
     margin-top: 9px; font-size: 10px; letter-spacing: .16em;
@@ -264,11 +273,12 @@
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="vignette" aria-hidden="true"></div>
+<div class="yt-host" aria-hidden="true"><div id="ytPlayer"></div></div>
 
 <main class="ui">
   <p class="hint"><span class="hint-star" aria-hidden="true">✦</span>별을 클릭해 보세요 · 드래그로 회전할 수 있어요</p>
 
-  <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="캐롤 배경음악 켜기"><span class="note" aria-hidden="true">♪</span> OFF</button>
+  <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="성탄 찬양 배경음악 켜기"><span class="note" aria-hidden="true">♪</span> OFF</button>
 
   <header class="title-block">
     <h1 class="title"><span>Merry</span><span>Christmas</span></h1>
@@ -283,7 +293,7 @@
 
   <section class="message-block">
     <div class="msg-box">기쁜 성탄, 은혜 가득한 새해 되시길 축복합니다.</div>
-    <p class="sender">보낸 사람 : 안산 은성교회 유대식 목사</p>
+    <p class="sender">은성교회 담임목사 유대식 드림</p>
   </section>
 
   <footer class="foot">EUNSUNG CHURCH · MERRY CHRISTMAS</footer>
@@ -978,10 +988,18 @@
   });
 
   /* =========================================================
-     오디오 — Web Audio 오르골 캐럴 ("고요한 밤 거룩한 밤")
+     오디오 — 배경음악: YouTube IFrame Player ("성탄찬양메들리 3")
+             + fallback: Web Audio 오르골 캐럴 ("고요한 밤 거룩한 밤")
      ========================================================= */
+  var YT_VIDEO_ID = '7GM0mnhC25g';
+  var ytPlayer = null, ytReady = false, ytErrorCode = null, ytState = -1;
+  var ytPendingPlay = false, ytPendingTimer = null, ytPlayWatch = null;
+  var ytScriptAdded = false, ytFallbackReason = null;
+  var audioMode = 'youtube';   // 'youtube' | 'webaudio'
+  var musicOn = false, userStopped = false;
+
   var audioCtx = null, master = null, melodyBus = null, arpBus = null, padBus = null, fxBus = null;
-  var liveOsc = [], musicOn = false, userStopped = false, schedTimer = null, nextLoopStart = 0;
+  var liveOsc = [], orpheusOn = false, schedTimer = null, nextLoopStart = 0;
 
   var EIGHTH = 0.345;
   var BAR = EIGHTH * 6;       // 6/8 한 마디
@@ -1167,11 +1185,10 @@
     }
   }
 
-  function startMusic(){
-    if (musicOn) return;
-    if (!ensureAudio()) return;
-    musicOn = true;
-    updateMusicBtn();
+  function startOrpheus(){
+    if (orpheusOn) return true;
+    if (!ensureAudio()) return false;
+    orpheusOn = true;
     var now = audioCtx.currentTime;
     master.gain.cancelScheduledValues(now);
     master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
@@ -1181,19 +1198,19 @@
     nextLoopStart += LOOP_DUR;
     if (schedTimer) clearInterval(schedTimer);
     schedTimer = setInterval(function(){
-      if (!musicOn || !audioCtx) return;
+      if (!orpheusOn || !audioCtx) return;
       if (audioCtx.currentTime > nextLoopStart - 1.4){
         scheduleLoop(nextLoopStart);
         nextLoopStart += LOOP_DUR;
       }
     }, 250);
+    return true;
   }
 
-  function stopMusic(){
-    if (!musicOn) return;
-    musicOn = false;
+  function stopOrpheus(){
+    if (!orpheusOn) return;
+    orpheusOn = false;
     if (schedTimer){ clearInterval(schedTimer); schedTimer = null; }
-    updateMusicBtn();
     if (!audioCtx) return;
     var now = audioCtx.currentTime;
     master.gain.cancelScheduledValues(now);
@@ -1208,7 +1225,7 @@
   function updateMusicBtn(){
     musicBtn.classList.toggle('on', musicOn);
     musicBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
-    musicBtn.setAttribute('aria-label', musicOn ? '캐럴 배경음악 끄기' : '캐럴 배경음악 켜기');
+    musicBtn.setAttribute('aria-label', musicOn ? '성탄 찬양 배경음악 끄기' : '성탄 찬양 배경음악 켜기');
     musicBtn.innerHTML = '<span class="note" aria-hidden="true">♪</span>' + (musicOn ? ' ON' : ' OFF');
   }
 
@@ -1223,6 +1240,184 @@
     } catch(_){}
   }
 
+  /* ---------- YouTube IFrame Player 배경음악 ---------- */
+  function recordCardError(msg){
+    try { window.__cardErrors.push(String(msg)); } catch(_){}
+  }
+
+  function loadYouTubeApi(){
+    if (window.YT && window.YT.Player){ onYouTubeIframeAPIReady(); return; }
+    if (ytScriptAdded) return;
+    ytScriptAdded = true;
+    window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.async = true;
+    tag.onerror = function(){ fallbackToWebAudio('api-script-load-failed'); };
+    document.head.appendChild(tag);
+    // API가 오래 준비되지 않으면(첫 재생 요청 전) 오르골 모드로 전환
+    setTimeout(function(){
+      if (audioMode === 'youtube' && !ytReady && !ytPlayer){
+        fallbackToWebAudio('api-load-timeout');
+      }
+    }, 10000);
+  }
+
+  function onYouTubeIframeAPIReady(){
+    if (audioMode !== 'youtube' || ytPlayer || ytReady) return;
+    try {
+      ytPlayer = new YT.Player('ytPlayer', {
+        width: '1', height: '1',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          playsinline: 1,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          rel: 0,
+          autoplay: 0
+        },
+        events: {
+          onReady: onYtReady,
+          onStateChange: onYtStateChange,
+          onError: onYtError
+        }
+      });
+    } catch(err){
+      recordCardError('yt-init:' + (err && err.message ? err.message : err));
+      fallbackToWebAudio('player-init-failed');
+    }
+  }
+
+  function onYtReady(){
+    if (audioMode !== 'youtube') return;
+    ytReady = true;
+    try {
+      var ifr = ytPlayer.getIframe && ytPlayer.getIframe();
+      if (ifr){
+        ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+        ifr.setAttribute('tabindex', '-1');
+        ifr.setAttribute('title', '배경음악 플레이어');
+      }
+    } catch(_){}
+    try { ytState = ytPlayer.getPlayerState(); } catch(_){}
+    if (musicOn && ytPendingPlay){
+      requestYtPlay();
+    }
+  }
+
+  function onYtStateChange(e){
+    if (audioMode !== 'youtube') return;
+    ytState = e.data;
+    if (ytState === 1 || ytState === 3){
+      clearTimeout(ytPlayWatch); ytPlayWatch = null;
+      if (!musicOn && !userStopped){ musicOn = true; updateMusicBtn(); }
+    } else if (ytState === 2){
+      if (musicOn){ musicOn = false; updateMusicBtn(); }
+    } else if (ytState === 0){
+      // loop:1 + playlist 로 자동 반복되지만, 종료 상태가 오면 한 번 더 재생
+      if (musicOn){
+        try { ytPlayer.seekTo(0); ytPlayer.playVideo(); } catch(_){}
+      }
+    }
+  }
+
+  function onYtError(e){
+    if (audioMode !== 'youtube') return;
+    ytErrorCode = e && e.data;
+    recordCardError('yt-error:' + ytErrorCode);
+    fallbackToWebAudio('yt-error-' + ytErrorCode);
+  }
+
+  function fallbackToWebAudio(reason){
+    if (audioMode === 'webaudio') return;
+    audioMode = 'webaudio';
+    ytFallbackReason = reason;
+    recordCardError('yt-fallback:' + reason);
+    ytPendingPlay = false;
+    clearTimeout(ytPendingTimer); ytPendingTimer = null;
+    clearTimeout(ytPlayWatch); ytPlayWatch = null;
+    try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch(_){}
+    ytPlayer = null; ytReady = false; ytState = -1;
+    if (musicOn){
+      if (ensureAudio() && startOrpheus()){
+        updateMusicBtn();
+      } else {
+        musicOn = false;
+        updateMusicBtn();
+      }
+    }
+  }
+
+  function requestYtPlay(){
+    if (audioMode !== 'youtube' || !ytPlayer || !ytReady) return;
+    ytPendingPlay = false;
+    clearTimeout(ytPendingTimer); ytPendingTimer = null;
+    musicOn = true;
+    updateMusicBtn();
+    try {
+      ytPlayer.playVideo();
+    } catch(err){
+      recordCardError('yt-play:' + (err && err.message ? err.message : err));
+      fallbackToWebAudio('play-exception');
+      return;
+    }
+    clearTimeout(ytPlayWatch);
+    ytPlayWatch = setTimeout(function(){
+      if (audioMode !== 'youtube' || !musicOn) return;
+      var st = -1;
+      try { st = ytPlayer ? ytPlayer.getPlayerState() : -1; } catch(_){}
+      if (st !== 1 && st !== 3){
+        fallbackToWebAudio('play-timeout-state-' + st);
+      }
+    }, 6000);
+  }
+
+  function startMusic(){
+    if (musicOn) return;
+    if (audioMode === 'webaudio'){
+      ensureAudio();
+      if (startOrpheus()){
+        musicOn = true;
+        updateMusicBtn();
+      }
+      return;
+    }
+    // YouTube 모드: 사용자 제스처 안에서 Web Audio 컨텍스트도 미리 깨워 둔다 (fallback·차임 대비)
+    ensureAudio();
+    musicOn = true;
+    updateMusicBtn();
+    if (ytReady && ytPlayer){
+      requestYtPlay();
+    } else {
+      ytPendingPlay = true;
+      clearTimeout(ytPendingTimer);
+      ytPendingTimer = setTimeout(function(){
+        if (audioMode === 'youtube' && ytPendingPlay && !ytReady){
+          fallbackToWebAudio('api-not-ready');
+        }
+      }, 2500);
+    }
+  }
+
+  function stopMusic(){
+    if (!musicOn) return;
+    musicOn = false;
+    updateMusicBtn();
+    clearTimeout(ytPendingTimer); ytPendingTimer = null;
+    clearTimeout(ytPlayWatch); ytPlayWatch = null;
+    ytPendingPlay = false;
+    if (audioMode === 'youtube'){
+      try { if (ytPlayer && ytReady) ytPlayer.pauseVideo(); } catch(_){}
+    } else {
+      stopOrpheus();
+    }
+  }
+
   musicBtn.addEventListener('click', function(e){
     e.preventDefault();
     e.stopPropagation();
@@ -1231,15 +1426,15 @@
       stopMusic();
     } else {
       userStopped = false;
-      if (ensureAudio()) startMusic();
+      startMusic();
     }
   });
 
-  // 첫 터치(또는 첫 드래그·별 클릭)에 캐럴을 자연스럽게 시작
+  // 첫 터치(또는 첫 드래그·별 클릭)에 배경음악을 자연스럽게 시작
   function onFirstGesture(e){
     if (e.target && e.target.closest && e.target.closest('#musicBtn')) return;
     if (!musicOn && !userStopped){
-      if (ensureAudio()) startMusic();
+      startMusic();
     } else {
       ensureAudio();
     }
@@ -1247,10 +1442,22 @@
   document.addEventListener('pointerdown', onFirstGesture, true);
   document.addEventListener('touchstart', onFirstGesture, { capture: true, passive: true });
 
+  // 검증·진단용 읽기 전용 상태
+  window.__cardAudioStatus = function(){
+    var st = ytState;
+    try { if (ytPlayer && ytPlayer.getPlayerState) st = ytPlayer.getPlayerState(); } catch(_){}
+    return {
+      mode: audioMode, musicOn: musicOn, userStopped: userStopped,
+      ytReady: ytReady, ytState: st, ytError: ytErrorCode,
+      ytFallbackReason: ytFallbackReason, videoId: YT_VIDEO_ID, orpheusOn: orpheusOn
+    };
+  };
+
   /* =========================================================
      시작
      ========================================================= */
   updateMusicBtn();
+  loadYouTubeApi();
   resize();
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', function(){ setTimeout(resize, 250); });
