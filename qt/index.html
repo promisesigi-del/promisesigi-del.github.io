@@ -165,7 +165,7 @@
     color:var(--ink-faint);letter-spacing:.06em;
   }
   .stamps{
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
     gap:8px;margin-bottom:15px;
   }
   .stamp{
@@ -563,7 +563,7 @@
       <section class="card week-card" aria-labelledby="weekTitle">
         <h2 class="week-title" id="weekTitle">
           이번 주 묵상
-          <span class="count" id="weekCount">0 / 6</span>
+          <span class="count" id="weekCount">0 / 5</span>
         </h2>
         <div class="stamps" id="stamps"></div>
         <button class="stamp-btn" id="stampBtn" type="button" done="false" aria-pressed="false">
@@ -1631,7 +1631,7 @@
   function weekOf(day){
     var dh = (dow(day) + 6) % 7;      /* Monday = 0 */
     var mon = addDays(day, -dh);
-    return [0,1,2,3,4,5].map(function(i){ return addDays(mon, i); });
+    return [0,1,2,3,4].map(function(i){ return addDays(mon, i); });
   }
   var justStamped = false;
 
